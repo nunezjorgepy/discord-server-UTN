@@ -2,12 +2,10 @@ import './MessageCard.css'
 
 
 function MessageCard(props) {
-    /* Los props requeridos son: avatar, usuario, fecha, mensaje, color_usuario, bot, pinned */
-    const bgColor = props.pinned ? 'gray' : 'transparent'
 
     return (
         <div className='main-message-container'
-        style={{backgroundColor: bgColor}}>
+        style={{backgroundColor: props.pinned ? 'gray' : 'transparent'}}>
             {/* Avatar */}
             <div className="avatar">
                 <img src={props.avatar} alt="Avatar" />
@@ -25,7 +23,7 @@ function MessageCard(props) {
                     }
                     className="message-user">
                         {props.usuario}</div>
-                    {props.bot && <span className='bot'>BOT</span>}
+                    {props.is_bot && <span className='bot'>BOT</span>}
                     {/* Date */}
                     <div className="message-date">{props.fecha}</div>
                 </div>
